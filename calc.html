@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+   
+</head>
+<body style="background-image: url(https://wallpapers.com/images/file/simple-white-background-ftidy8nsmt2pv4ji.jpg);" >
+    <button style="background-color: red; border-radius: 5px;" onclick="logout()">logout</button>
+    
+    <h1 style="text-align: center;">WELCOME USER</h1>
+
+
+    <h2 style="text-align:center;">SMART WALLET</h2>
+
+    <div style="display: flex; padding-left: 35%; gap: 20px;">
+  
+    <div style="box-shadow: black 2px 4px 8px; border-radius: 5px; padding: 30px; background-image: url(https://tse2.mm.bing.net/th/id/OIP.CF5ZIqXwFn4DQLUXHcAg6AHaE8?rs=1&pid=ImgDetMain&o=7&rm=3);">
+        <h2 style="color: white;">TOTAL BALANCE</h2>
+        <h3  style="color: white;" id="balance">rs:0</h3>
+        <input type="text" id="type" placeholder="type"><br><br>
+        <input type="text"  id="amount" placeholder="amount"><br><br>
+        <button onclick="addincome()">Add income</button>
+  
+</div>
+
+
+
+  <div style="box-shadow: black 2px 4px 8px; border-radius: 5px; padding: 30px; background-image: url(https://tse2.mm.bing.net/th/id/OIF.Gv3l0v4pa8GT8odywqps3A?rs=1&pid=ImgDetMain&o=7&rm=3);">
+  <h2  style="color: white;">TOTAL EXPENCE</h2>
+        <h3  style="color: white;" id="expenss">rs:0</h3>
+        <input type="text" id="etype" placeholder="expence type"><br><br>
+        <input type="text" id="eamount" placeholder="expence amount" ><br><br>
+        <button  onclick="addexpenses()" >Add expense</button>
+    
+</div>
+
+
+    </div><br><br>
+    <button style="width: 20%;justify-items: center; margin-left: 40%;" onclick="cleardata()" >Clear</button>
+
+
+
+    <div class="row">
+    <div class="mt-5">
+      <h2 class="text-center mt-3" style="margin-left: 40%;">Income and Expense Details</h2>
+    </div>
+<div style="display: flex; margin-left: 30%;">
+    <div class="col-6">
+      <div style="margin: 40px; margin-top: 40px;">
+        <table style="padding: 20px;" id="incomeTable" class="table  text-center border-success">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Balance</th>
+              <th>Date & Time</th>
+            </tr>
+          </thead>
+          <tbody id="tincome"></tbody>
+        </table>
+
+      </div>
+    </div>
+    <div class="col-6">
+      <div style="margin: 40px; margin-top: 40px;">
+
+        <table  style="padding: 20px;" id="expenseTable" class="table  text-center border-success">
+          <thead>
+            <tr >
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Balance</th>
+              <th>Date & Time</th>
+            </tr>
+          </thead>
+          <tbody id="texpenss"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <canvas id="piechart"></canvas>
+
+
+  
+    
+  <script>
+
+//         let username=localStorage.getItem("logeduser")
+// // console.log(username);
+// // let user=JSON.parse(username)
+// head1.innerHTML=`Welcom ${username}`
+
+
+        let balance=0;
+        function addincome() {
+  const type = document.getElementById("type").value;
+  const amount = parseFloat(document.getElementById("amount").value);
+  const ibalance=document.getElementById('balance')
+    const incomeTable = document.getElementById('tincome');
+//   console.log(type, amount);
+
+  if(amount>0 && type){
+    alert("Income Added Successfully")
+
+        balance+=amount;
+        ibalance.innerHTML=` Rs ${balance} /-`
+
+         const now = new Date().toLocaleString();
+  incomeTable.innerHTML += `
+    <tr>
+      <td>${type}</td>
+      <td>+${amount}</td>
+      <td>${balance}</td>
+      <td>${now}</td>
+    </tr>
+  `;
+
+
+
+
+        document.getElementById("type").value = "";
+      document.getElementById("amount").value = "";
+  }
+
+  else{
+    alert("Both Fields Are Required")
+  }
+   
+}
+
+let expenss=0
+ function addexpenses() {
+    const type = document.getElementById("etype").value;
+    const amount = parseFloat(document.getElementById("eamount").value);
+    const iexp = document.getElementById("expenss");
+    const ibalance = document.getElementById("balance");
+    const expenseTable = document.getElementById('texpenss');
+
+    if (type === "" || isNaN(amount)) {
+      alert("Both fields are required");
+      return;
+    }
+
+    if (amount <= balance) {
+      balance -= amount;  
+      expenss += amount;
+      iexp.innerHTML = `Rs ${expenss} /-`;
+      ibalance.innerHTML = `Rs ${balance} /-`;
+      alert("Expense Added Successfully");
+
+      const now = new Date().toLocaleString();
+        expenseTable.innerHTML += `
+    <tr>
+      <td>${type}</td>
+      <td>-${amount}</td>
+      <td>${balance}</td>
+      <td>${now}</td>
+    </tr>`;
+
+      document.getElementById("etype").value = "";
+      document.getElementById("eamount").value = "";
+    } else {
+      alert("Insufficient Amount");
+    }
+  }
+
+
+  function cleardata() {
+    const yes = confirm("Are you sure?");
+    if (yes) {
+        
+        // balance = 0;
+        // expenss = 0;
+        
+        document.getElementById("balance").innerHTML = "Rs 0 /-";
+        document.getElementById("expenss").innerHTML = "Rs 0 /-";
+        document.getElementById("tincome").innerHTML = "";
+        document.getElementById("texpenss").innerHTML = "";
+        alert("Data cleared!");
+    }
+}
+
+
+function logout(){
+    localStorage.clear();
+    window.location='/index.html'
+}
+  </script>
+
+</body>
+</html>
